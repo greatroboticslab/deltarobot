@@ -15,7 +15,7 @@ scp -r pi deltarobot@deltapi.local:Delta_Robot/
 cd ~/Delta_Robot
 python3 -m venv --system-site-packages venv
 source venv/bin/activate
-pip install -r pi/requirements.txt        # numpy, OpenCV (headless), PyYAML. YOLO comes later: pip install -r pi/requirements-yolo.txt (large)
+pip install -r pi/requirements.txt        # ultralytics pulls in PyTorch: several minutes
 ```
 
 Packages go into the venv only — never `sudo pip`.

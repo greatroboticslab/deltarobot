@@ -1,6 +1,6 @@
 # ESP32 firmware, version 2 (Phase 7)
 
-File: `firmware/Delta_Robot_ESP32/Delta_Robot_ESP32.ino` (the original is kept in `archive/base_code_deltarobot_repo/`).
+File: `firmware/Delta_Robot_ESP32/Delta_Robot_ESP32.ino` (the original is kept in `archive/original_files/`).
 
 **Status: written and tested on a PC only. It has NOT been flashed and has never driven a motor.** It was compiled with `g++` against a
 small fake Arduino core (`firmware/tests/shim/Arduino.h`), not with the real ESP32 toolchain, so the Arduino IDE may still report

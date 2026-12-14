@@ -1,7 +1,7 @@
 # Licences and credits  (not legal advice)
 
-**This repository has no `LICENSE` file yet.** Choosing one is a decision for the lab. (The same code was developed in a personal repository under GPL-3.0; that licence was **not** copied here, because the licence of this repository is not the author's alone to set.)
-The files in `archive/base_code_deltarobot_repo/` are this repository's own earlier code and keep whatever terms the lab applies.
+**This folder is licensed under the GNU GPL v3** (see `LICENSE` in this folder; chosen by the project owner). The rest of the `Irrigation-Robot-Code` repository has no licence and is not covered.
+The original files in `archive/original_files/` come from `greatroboticslab/deltarobot`: confirm you may republish them (they keep their original terms).
 
 | Component | Licence | How it is used here |
 |---|---|---|
@@ -10,11 +10,11 @@ The files in `archive/base_code_deltarobot_repo/` are this repository's own earl
 | NumPy, OpenCV (`opencv-python`), PyYAML, pyserial, Pillow | BSD / Apache-2.0 / MIT / HPND style, permissive | Normal dependencies. Keep their notices if you redistribute. |
 | **PyQt-on-camera / "PC CamTouch"** (hoangnv170752, PC CamTouch Team) | MIT | Used only as a *reference* for GUI structure/style; no code copied. |
 | **Arducam_tof_camera** (ArduCAM) | **No licence file** | Reference only; **no code copied**. The `ArducamDepthCamera` wheel is installed from PyPI under its own terms (only needed if a ToF camera is ever connected). |
-| **greatroboticslab/deltarobot** (this repository, earlier code) | the lab's choice | The original Tkinter GUI and ESP32 firmware this work upgrades (kept untouched in `archive/base_code_deltarobot_repo/`), plus older versions in `archive/earlier_versions/`. |
+| **greatroboticslab/deltarobot** | see that repository | The original Tkinter GUI, camera client, Pi server and ESP32 firmware this work upgrades (kept untouched in `archive/original_files/`). Confirm you have the right to republish them. |
 | **Roboflow, CVAT, Google Colab** | their terms | Only if you use them for labelling/training. Do not upload private images. |
 
-## Choosing a licence for this repository (open decision)
-* Because of **Ultralytics AGPL-3.0** and **PyQt6 GPL-3.0**, GPL-3.0 (or AGPL-3.0) is the consistent choice for this project. AGPL-3.0 (Ultralytics, used on the Pi) additionally covers *network use*:
+## About the choice of GPL-3.0
+* Because of **Ultralytics AGPL-3.0** and **PyQt6 GPL-3.0**, GPL-3.0 is consistent for the GUI. Note that AGPL-3.0 (Ultralytics, used on the Pi) additionally covers *network use*:
   if you offer the Pi vision server to other people over a network, offer them its source as AGPL-3.0 requires. GPL-3.0 and AGPL-3.0 code can be combined.
 * A permissive licence (MIT/Apache-2.0) is possible only if you keep the AGPL/GPL parts replaceable (e.g. ship without ultralytics, use PySide6) and say so clearly.
 * If this is coursework or lab work, check the rules of your school or lab before choosing.

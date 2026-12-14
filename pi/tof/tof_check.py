@@ -43,7 +43,7 @@ HINTS = {
                            "the exact message.",
     "ArducamUnkownDevice": "No supported device found on that connection. Check the cable/ribbon and the connection type.",
     "ArducamSystemError": "System error opening the device. For CSI this usually means the boot overlay for the camera is "
-                          "not loaded (see docs/CAMERA_SETUP.md, appendix 'If you ever get a ToF camera'), or the ribbon cable is in the wrong port/orientation.",
+                          "not loaded (see docs/PI_SETUP.md, 'CSI only'), or the ribbon cable is in the wrong port/orientation.",
     "ArducamUnkownError": "Unknown error. For a USB camera check `lsusb` shows the Arducam device and that the 5 V 2 A "
                           "power supply for the camera is connected.",
 }
