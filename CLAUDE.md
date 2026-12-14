@@ -2,8 +2,6 @@
 
 Read this first in every new session. Keep it updated as work proceeds. Human-friendly overview: `README.md`.
 
-> **Repository note:** this file was written while the project lived in `Delta_Robot/` inside `CDJ7/Irrigation-Robot-Code`. It now lives at the ROOT of `greatroboticslab/deltarobot`, so a path such as `gui/...` means `<repo root>/gui/...` and the originals are in `archive/` (see `archive/README.md`). On the Pi the repo is cloned as `~/Delta_Robot`. Where it says `docs/PI_SETUP.md` read `docs/RASPBERRY_PI_SETUP.md` and `docs/CAMERA_SETUP.md`. Where it says GPL-3.0 for the folder: that applied to the personal repo only; this repo has no LICENSE yet. Owner-reported status (not verified by the assistant): stereo depth calibration done; ESP32 wired to the drivers and motors; the owner's own last point of work was building a SAC (reinforcement-learning) policy (see `docs/NEXT_STEPS.md`).
-
 ## Goal and architecture
 A PC GUI picks strawberries with a 3-motor delta robot. **Pi = vision only. PC GUI = the ONLY thing that controls the ESP32.**
 ```
@@ -38,7 +36,7 @@ Planned: ESP32 moves to Wi-Fi later -> keep the GUI's serial layer behind a smal
 * Camera decision (user): **ToF** ("we are doing tof"). Baseline = repo GitHub versions ("use the repo, it will be fine"); still add the
   workspace box (user's safety list requires it). Baseline code = the GitHub versions (user confirmed they are the most current): gui/Delta_Robot_GUI.py (Tkinter, no workspace
   box, no camera tab) and the ESP32 firmware (homing dir +1, `Z` replies HOMED, no busy check on Z/EN).
-* (History) The work was first built in `Delta_Robot/` inside CDJ7/Irrigation-Robot-Code, then moved to the root of greatroboticslab/deltarobot.
+* Folder is `Delta_Robot/` (capitalised, per user) inside CDJ7/Irrigation-Robot-Code. Don't touch anything else in that repo
   (irrBot-version1.ino and file `2` there are an unrelated MQTT robot with Wi-Fi credentials committed).
 * Arducam SDK: PyPI wheel `ArducamDepthCamera` 0.1.24 is self-contained (aarch64 cp38-cp314, needs numpy<2 -> opencv-python-headless<4.12).
   Python API: Connection.CSI|USB, FrameType.DEPTH, DepthData.depth_data(mm)/confidence_data/amplitude_data,
@@ -136,5 +134,14 @@ Sim log: docs/HARVEST_SIM_LOG.txt. Vacuum pin for Phase 7 still NOT given by the
 Vacuum = GPIO 17 active HIGH (user's choice; 35 was input-only). 10k pulldown recommended. Trapezoid accel, V 1/V 0/V?, queued commands during
 homing, debounce, NOT_ENABLED, BUSY for EN/Z while moving, micros() wrap fix. Tests: sh firmware/tests/run_tests.sh (g++ + fake Arduino shim; the
 wrap test reproduces the old bug in a mutated copy). Never flash without asking. Compiled only with g++, not the ESP32 toolchain. Tuning values are guesses.
+
+## Phase 9 -- strawberry detector + SAC picking policy (2026-11-18, PC only; see training/README.md)
+User: vision-driven picking must use a **SAC policy**. Decision (user chose): SAC outputs closed-loop X/Y/Z steps from YOLO+stereo
+detections (NOT pixels); every step still goes through Robot.move_xyz. Camera confirmed by user: ELP-USB3DGS800P-V83 (OV9281, MONO,
+global shutter) = the 32e4:9282 stereo camera already in config. Shared code: gui/delta_gui/core/sac_policy.py (build_observation,
+BerryMemory, speed limit, NumpyPolicy; OBS_VERSION 2), tests/test_core_sac_policy.py. Training: training/{yolo,sac}/ with its own
+.venv (torch/ultralytics/SB3; the GUI venv stays numpy-only). Data: Zenodo 6126677 CC BY 4.0 only (user declined unlicensed Strawba).
+Status: detector trained (test mAP50 0.84); SAC v3 trained; v4 (top-down success definition) NOT started -- user will finish later.
+Not integrated into the Harvest page yet. Now working on a Linux PC (ESP32 on /dev/ttyUSB0, user in dialout); Pi offline this session.
 
 ## Phase 8 -- done. Licence: GPL-3.0 (Delta_Robot/LICENSE, from Debian common-licenses). Docs: README (student), architecture.svg, CALIBRATION, YOLO_TRAINING, TROUBLESHOOTING, LICENSES.
