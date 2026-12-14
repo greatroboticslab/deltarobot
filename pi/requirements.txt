@@ -1,0 +1,5 @@
+# Stereo path (what this project runs): numpy, OpenCV (headless), PyYAML.
+# Install inside the venv:  pip install -r requirements.txt
+numpy<2                         # keep < 2: the optional ToF wheel needs it, and it keeps OpenCV compatible
+opencv-python-headless<4.12     # 4.12+ needs numpy >= 2. "headless" = no desktop GUI libraries (we only use SSH)
+pyyaml

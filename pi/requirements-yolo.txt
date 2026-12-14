@@ -1,0 +1,6 @@
+# Optional: YOLO detection on the Pi. Large download (pulls in PyTorch). AGPL-3.0, see docs/LICENSES.md.
+#   pip install -r requirements-yolo.txt
+ultralytics
+# NOTE: ultralytics also depends on "opencv-python" (the desktop build), which pip installs next to the headless one
+# and can break `import cv2` on a Pi without desktop libraries. If that happens:
+#   pip uninstall -y opencv-python && pip install --force-reinstall "opencv-python-headless<4.12"

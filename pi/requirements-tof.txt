@@ -1,0 +1,3 @@
+# Optional: only if an Arducam ToF camera is ever connected (none was found on this project). Vendor wheel, aarch64.
+#   pip install -r requirements-tof.txt
+ArducamDepthCamera
